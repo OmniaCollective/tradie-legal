@@ -45,11 +45,11 @@
     <span class="logo">Tradie</span>
 
     <h1>Privacy Policy</h1>
-    <p class="meta">Effective date: 6 October 2026 &nbsp;·&nbsp; Last updated: 6 October 2026</p>
+    <p class="meta">Effective date: 6 October 2026 &nbsp;·&nbsp; Last updated: 11 November 2026</p>
 
-    <p>This Privacy Policy explains what information the Tradie app (“Tradie”, “we”, “us”) uses, where it goes, and the choices you have. Tradie is built so that your business records stay on your phone. We don’t upload your jobs, customers, quotes, invoices or expenses to our servers.</p>
+    <p>This Privacy Policy explains what information the Tradie app (“Tradie”, “we”, “us”) uses, where it goes, and the choices you have. Tradie is built so that your business records stay on your phone. We don’t upload your jobs, quotes, invoices or expenses, except the few details needed for features you turn on yourself: automatic reminders (section 7) and Pay now links (section 8).</p>
 
-    <p>Tradie is run by Paul Vosloo, who is responsible for your information (the “data controller”). You can contact him at the address in section 14.</p>
+    <p>Tradie is run by Paul Vosloo, who is responsible for your information (the “data controller”). You can contact him at the address in section 16.</p>
 
     <hr />
 
@@ -63,6 +63,10 @@
       <tr><td>Add a job by voice</td><td>Your recording and its text</td><td>Our server, Groq</td></tr>
       <tr><td>Use Suggest times</td><td>Postcodes or ZIP codes only</td><td>Our server, Apple Maps, postcodes.io</td></tr>
       <tr><td>Turn on calendar sync</td><td>Your calendar’s busy times</td><td>Stays on your phone</td></tr>
+      <tr><td>Turn on automatic reminders (Pro)</td><td>For late invoices only: the customer’s first name and email, the invoice number, amount, due date, payment details and PDF; your business name, first name, phone and email</td><td>Our server, Upstash (storage), Resend (email)</td></tr>
+      <tr><td>Use Pay now links (Pro)</td><td>Invoice amount and number; your Stripe account</td><td>Our server, Stripe</td></tr>
+      <tr><td>Get notifications from our server (reminders sent, payments received)</td><td>A push token for your phone</td><td>Apple, our server</td></tr>
+      <tr><td>Use the app</td><td>Anonymous counts of which features are used (no names, no customer details)</td><td>Aptabase</td></tr>
     </table>
     </div>
     <p>Tradie has no adverts, doesn’t track you across other apps or websites, and never sells your information.</p>
@@ -75,7 +79,7 @@
       <li>jobs, quotes, invoices, payments and expenses;</li>
       <li>photos you take or choose, such as receipts and job photos.</li>
     </ul>
-    <p>We can’t see this information. It is included in your iPhone backups if you back up your phone, under Apple’s terms. Deleting the app deletes it from your phone.</p>
+    <p>We can’t see this information. The exceptions are features you turn on yourself: automatic reminders and Pay now links send the few details they need, described in sections 7 and 8. Your information is included in your iPhone backups if you back up your phone, under Apple’s terms. Deleting the app deletes it from your phone.</p>
     <p>When you send a quote, invoice or text message, it goes from your phone through the app you choose, such as Messages or Mail. We don’t receive a copy. You are responsible for the information you hold about your own customers.</p>
 
     <h2>3. Signing in</h2>
@@ -90,17 +94,31 @@
     <h2>6. Drive times</h2>
     <p>When Tradie suggests appointment times, our server sends postcodes or ZIP codes only (your base and the jobs being compared) to Apple Maps to estimate driving time. For UK postcodes it may also use postcodes.io to find a location. No names, addresses or job details are sent.</p>
 
-    <h2>7. Phone permissions</h2>
+    <h2>7. Automatic reminders (Pro, optional, off by default)</h2>
+    <p>If you turn on automatic reminders, Tradie emails your customers about invoices that are late, on your behalf. To do this, your phone sends our server the details each email needs, for overdue and soon-due invoices only:</p>
+    <ul>
+      <li>the customer’s first name and email address;</li>
+      <li>the invoice number, amount, due date, your Pay now link and payment details, and the invoice PDF;</li>
+      <li>your business name, your first name, phone number and email address (so customers can reply to you), and your time zone.</li>
+    </ul>
+    <p>We store these with Upstash (our database provider) and send the emails through Resend. Emails come from “[your business] via Tradie” and replies go to you. We use the details only to send your reminders and to tell you when one goes, never for marketing, and we never contact your customers about anything else.</p>
+    <p>Reminders stop when the invoice is paid, paused, deleted or marked lost, when you turn them off, or 90 days after the due date. If a customer’s email bounces or they mark it as spam, we stop emailing them. The details are deleted automatically 30 days after an invoice’s last possible reminder (or 30 days after you stop it), and straight away if you delete your account.</p>
+    <p>You are responsible for having your customers’ contact details and for contacting them about money they owe you. Reminders are service messages about an invoice you sent them, not marketing.</p>
+
+    <h2>8. Pay now links (Pro, optional)</h2>
+    <p>If you set up online payments, Stripe creates a Stripe account for you (Stripe Connect). Stripe collects the details it needs to pay you, such as your name, date of birth, address and bank account, in its own secure form; Tradie doesn’t see or keep them, and you manage your account in Stripe’s own dashboard. Your Stripe account ID is kept with your subscription record at RevenueCat. For each invoice with a Pay now link, our server sends Stripe the amount, currency, invoice number and your business name. Your customer pays on a page at pay.builtbyomnia.com, with Stripe handling the card or bank details; Tradie never sees them. Stripe’s privacy policy applies to the payment, and Stripe takes its usual fee from it. Tradie takes nothing.</p>
+
+    <h2>9. Phone permissions</h2>
     <ul>
       <li><strong>Calendar</strong>: to add your jobs to your calendar and check when you’re busy, so Tradie only suggests free times. Only start and end times are used, and only on your phone.</li>
       <li><strong>Microphone</strong>: only while you record a voice job.</li>
       <li><strong>Camera and photos</strong>: only when you take or choose a photo.</li>
-      <li><strong>Notifications</strong>: reminders created on your phone.</li>
+      <li><strong>Notifications</strong>: reminders created on your phone, and messages from our server about your automatic reminders and payments (for example “Tradie reminded Emma”).</li>
     </ul>
     <p>Every permission is optional. You can change them at any time in the iPhone Settings app.</p>
 
-    <h2>8. Our server and service providers</h2>
-    <p>Our small server is hosted by Vercel. It passes requests to the services above and has no database. Like most web services it keeps short-lived technical records, such as IP address and time of request, to keep the service secure and fix faults.</p>
+    <h2>10. Our server and service providers</h2>
+    <p>Our small server is hosted by Vercel. It passes requests to the services above, and keeps only what automatic reminders need (section 7) in a small database at Upstash. Like most web services it keeps short-lived technical records, such as IP address and time of request, to keep the service secure and fix faults.</p>
     <div class="table-wrap">
     <table>
       <tr><th>Provider</th><th>Purpose</th><th>Location</th></tr>
@@ -109,37 +127,44 @@
       <tr><td>Groq</td><td>Voice to text and job details</td><td>United States</td></tr>
       <tr><td>Vercel</td><td>Hosting our server</td><td>United States</td></tr>
       <tr><td>postcodes.io</td><td>UK postcode locations</td><td>United Kingdom</td></tr>
+      <tr><td>Upstash</td><td>Storing automatic reminders</td><td>Europe (London)</td></tr>
+      <tr><td>Resend</td><td>Sending reminder emails</td><td>United States</td></tr>
+      <tr><td>Stripe</td><td>Pay now links and payments</td><td>United States / Ireland</td></tr>
+      <tr><td>Aptabase</td><td>Anonymous usage counts</td><td>European Union</td></tr>
     </table>
     </div>
     <p>Where information is processed outside the UK, we rely on our providers’ data protection agreements, including the UK International Data Transfer Addendum or equivalent safeguards.</p>
 
-    <h2>9. How long we keep information</h2>
+    <h2>11. How long we keep information</h2>
     <ul>
       <li><strong>On your phone</strong>: until you delete it, delete the app, or delete your account.</li>
       <li><strong>Subscription record at RevenueCat</strong>: until you delete your account. Apple keeps purchase records under its own terms.</li>
       <li><strong>Voice recordings and text</strong>: not kept by us after your request has been answered.</li>
+      <li><strong>Automatic reminders</strong>: 30 days after an invoice’s last possible reminder, or 30 days after you stop it; straight away if you delete your account. Resend keeps a record of sent emails under its own terms.</li>
+      <li><strong>Push token</strong>: until you delete your account or the token stops working.</li>
+      <li><strong>Anonymous usage counts</strong>: kept by Aptabase in aggregate; they can’t be linked to you.</li>
       <li><strong>Server technical records</strong>: kept for a short time in our hosting provider’s logs, then deleted automatically.</li>
     </ul>
 
-    <h2>10. Why we use your information (lawful basis)</h2>
-    <p>We use your information to provide the features you choose to use, such as signing in, Pro, voice jobs and drive times. This is necessary to provide the service you have asked for. We use technical information because we have a legitimate interest in keeping Tradie secure and preventing abuse. Phone permissions are based on your consent, which you can withdraw in Settings.</p>
+    <h2>12. Why we use your information (lawful basis)</h2>
+    <p>We use your information to provide the features you choose to use, such as signing in, Pro, voice jobs, drive times, automatic reminders and Pay now links. This is necessary to provide the service you have asked for. For automatic reminders, your customers’ details are yours: we handle them only on your instructions, to send your reminders. We use technical information because we have a legitimate interest in keeping Tradie secure and preventing abuse. Phone permissions are based on your consent, which you can withdraw in Settings.</p>
 
-    <h2>11. Your rights and choices</h2>
+    <h2>13. Your rights and choices</h2>
     <p>Under UK data protection law you can ask to see, correct, delete or receive a copy of your information, and you can object to how we use it.</p>
     <ul>
-      <li><strong>Delete your account</strong>: Account → Delete account. This revokes Sign in with Apple, deletes your subscription record at RevenueCat and erases all Tradie data on your phone. A subscription is billed by Apple and is cancelled separately in iOS Settings.</li>
+      <li><strong>Delete your account</strong>: Account → Delete account. This revokes Sign in with Apple, deletes your subscription record at RevenueCat, deletes your automatic reminders and push tokens from our server, and erases all Tradie data on your phone. A subscription is billed by Apple and is cancelled separately in iOS Settings.</li>
       <li><strong>Use Tradie without an account</strong>: everything except voice jobs, drive times and keeping Pro on a new phone works without one.</li>
     </ul>
     <p>If you live in a US state with a privacy law, such as California, you have similar rights to know about, correct and delete your information. We don’t sell or share personal information for advertising.</p>
     <p>If you are unhappy with how we handle your information, please contact us first. You can also complain to the Information Commissioner’s Office at <a href="https://ico.org.uk">ico.org.uk</a>.</p>
 
-    <h2>12. Children</h2>
+    <h2>14. Children</h2>
     <p>Tradie is a business tool and is not directed at children under 13. We do not knowingly collect information from children.</p>
 
-    <h2>13. Changes to this policy</h2>
+    <h2>15. Changes to this policy</h2>
     <p>We may update this policy as Tradie changes. The date at the top of this page shows the latest version. If we make a significant change to how we use your information, we will tell you in the app.</p>
 
-    <h2>14. Contact</h2>
+    <h2>16. Contact</h2>
     <p>For privacy questions or requests, contact us at:<br /><a href="mailto:paul@builtbyomnia.com">paul@builtbyomnia.com</a></p>
 
     <p class="footer">© 2026 Tradie. All rights reserved. &nbsp;·&nbsp; <a href="terms.html">Terms of Use</a></p>
